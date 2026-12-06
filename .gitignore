@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+data.ms/
+.venv/
+quarantine.jsonl
+.vscode/debug-quarantine.jsonl
+measurements/q.jsonl
+*.sal.json

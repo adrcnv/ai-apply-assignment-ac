@@ -1,0 +1,54 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // 60 hand-picked postings + 2 broken lines, small batches, separate index:
+      // every branch runs, and the real "jobs" index is left alone.
+      "name": "ingest: debug sample -> jobs_debug",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ingest.py",
+      "args": ["--jobs", "${workspaceFolder}/.vscode/debug-sample.jsonl.gz"],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "INDEX_UID": "jobs_debug",
+        "BATCH_BYTES": "100000",
+        "QUARANTINE_PATH": "${workspaceFolder}/.vscode/debug-quarantine.jsonl"
+      }
+    },
+    {
+      "name": "ingest: full dataset -> jobs",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ingest.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "smoke_check -> jobs",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/smoke_check.py",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      // Open any module and step it; set justMyCode to false to step into the meilisearch SDK.
+      "name": "current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
